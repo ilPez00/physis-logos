@@ -40,9 +40,8 @@ def main():
     syllogize = SyllogisticEngine(raw)
     stoa = Stoa(os.path.join(os.path.dirname(__file__), 'stoa.json'), raw)
 
-    from physis_client import PhysisClient
-    pc = raw.get('physis', {})
-    physis = PhysisClient(enabled=pc.get('enabled', False), url=pc.get('url'), prefix=pc.get('prefix', ''))
+    from physis_machine import PhysisClient
+    physis = PhysisClient.from_config(raw)
 
     premises = [
         "πάντες άνθρωποι θνητοί εισί",
