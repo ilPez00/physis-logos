@@ -22,3 +22,9 @@ memory_dir = "logos/machine/memory/"
 output_dir = "logos/machine/output/"
 observations_dir = "logos/machine/observations/"
 log_file = "logos/machine/memory/log.jsonl"
+
+# Shared physis brain (fail-soft; PHYSIS_API_URL overrides url).
+[physis]
+enabled = true
+url = "http://127.0.0.1:19876"
+prefix = "logos"

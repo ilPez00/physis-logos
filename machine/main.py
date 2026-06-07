@@ -40,6 +40,10 @@ def main():
     syllogize = SyllogisticEngine(raw)
     stoa = Stoa(os.path.join(os.path.dirname(__file__), 'stoa.json'), raw)
 
+    from physis_client import PhysisClient
+    pc = raw.get('physis', {})
+    physis = PhysisClient(enabled=pc.get('enabled', False), url=pc.get('url'), prefix=pc.get('prefix', ''))
+
     premises = [
         "πάντες άνθρωποι θνητοί εισί",
         "Σωκράτης άνθρωπός εστι",
@@ -53,6 +57,8 @@ def main():
         e = entail.entail(tokens, tokens)
         print(f"Self-entailment: {e.score:.4f}")
         stoa.add(p, "user", 1.0)
+        # Brain: register the proposition primitive into the shared graph.
+        physis.register(f"proposition: {p}")
 
     conc = tokenizer.tokenize("Σωκράτης θνητός εστι")
     e = entail.entail(tokenizer.tokenize(premises[0]), conc)
@@ -62,6 +68,7 @@ def main():
         tokenizer.tokenize(premises[0]), tokenizer.tokenize(premises[1]))
     print(f"Syllogism validity: {syll.validity:.4f}")
     print(f"Conclusion: {syll.conclusion}")
+    physis.register(f"conclusion: {syll.conclusion} (validity {syll.validity:.2f})")
 
     results = stoa.query()
     print(f"Stoa contains {len(results)} propositions")
