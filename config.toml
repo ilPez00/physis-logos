@@ -1,0 +1,24 @@
+[perception]
+min_sentence_length = 3
+max_sentence_length = 200
+encoding = "utf-8"
+
+[recognition]
+lemmatize = true
+include_punctuation = false
+max_dependency_depth = 10
+
+[composition]
+max_discourse_distance = 5
+parallel_structure_tolerance = 0.8
+
+[elaboration]
+max_generation = 5
+contemplate_secs = 30
+output_format = "svg"
+
+[memory]
+memory_dir = "logos/machine/memory/"
+output_dir = "logos/machine/output/"
+observations_dir = "logos/machine/observations/"
+log_file = "logos/machine/memory/log.jsonl"
