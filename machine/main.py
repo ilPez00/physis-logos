@@ -71,6 +71,14 @@ def main():
 
     results = stoa.query()
     print(f"Stoa contains {len(results)} propositions")
+
+    # Brain: recall forms the shared graph already holds — across ALL machines.
+    echoes = physis.recall(premises[0], max_results=3)
+    if echoes:
+        print("Physis echoes (cross-domain):")
+        for ech in echoes:
+            print(f"  {ech.get('score', 0):.2f}  {ech.get('label', '')}")
+
     print("Logos complete.")
 
 if __name__ == '__main__':
